@@ -1,0 +1,2197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sara Fathy El Gedawy - Data Engineering & Computer Science Portfolio"
+    />
+    <meta
+      name="keywords"
+      content="Data Engineering, Data Analysis, Computer Science, ETL, Database Design"
+    />
+    <meta name="author" content="Sara Fathy El Gedawy" />
+    <title>Sara Fathy El Gedawy - Data Engineering Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231e3a8a' width='100' height='100'/><text x='50' y='65' font-size='60' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>S</text></svg>"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg-light: #ffffff;
+        --bg-light-secondary: #f8fafc;
+        --text-dark-primary: #1e293b;
+        --text-dark-secondary: #475569;
+        --accent-blue: #2563eb;
+        --accent-blue-dark: #1e3a8a;
+        --border-light: #e2e8f0;
+        --card-light: #f8fafc;
+        --bg-dark: #0f172a;
+        --bg-dark-secondary: #1e293b;
+        --text-light-primary: #f1f5f9;
+        --text-light-secondary: #94a3b8;
+        --accent-light-blue: #60a5fa;
+        --border-dark: #334155;
+        --card-dark: #1e293b;
+        --success-green: #10b981;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --shadow-dark: 0 4px 12px rgba(0, 0, 0, 0.3);
+        --transition: all 0.3s ease;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-dark-primary);
+        line-height: 1.6;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+        font-weight: 400;
+      }
+      body.dark-mode {
+        background-color: var(--bg-dark);
+        color: var(--text-light-primary);
+      }
+      h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      p {
+        font-weight: 400;
+      }
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-blue), #06b6d4);
+        width: 0%;
+        z-index: 2000;
+        transition: width 0.1s ease;
+      }
+      body.dark-mode .progress-bar {
+        background: linear-gradient(90deg, var(--accent-light-blue), #22d3ee);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: var(--bg-light);
+        border-bottom: 1px solid var(--border-light);
+        transition: all 0.3s ease;
+      }
+      header.scrolled {
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode header {
+        background-color: var(--bg-dark);
+        border-bottom-color: var(--border-dark);
+      }
+      body.dark-mode header.scrolled {
+        box-shadow: var(--shadow-dark);
+      }
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-dark-primary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      body.dark-mode .logo {
+        color: var(--text-light-primary);
+      }
+      .nav-center {
+        display: flex;
+        gap: 2.5rem;
+        flex: 1;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .nav-link {
+        color: var(--text-dark-secondary);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        position: relative;
+        transition: color 0.3s ease;
+        cursor: pointer;
+      }
+      body.dark-mode .nav-link {
+        color: var(--text-light-secondary);
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--accent-blue);
+      }
+      body.dark-mode .nav-link:hover,
+      body.dark-mode .nav-link.active {
+        color: var(--accent-light-blue);
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--accent-blue);
+        transition: width 0.3s ease;
+      }
+      body.dark-mode .nav-link::after {
+        background-color: var(--accent-light-blue);
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      .nav-right {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .theme-toggle {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: var(--text-dark-primary);
+        transition:
+          transform 0.3s ease,
+          color 0.3s ease;
+        padding: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      body.dark-mode .theme-toggle {
+        color: var(--text-light-primary);
+      }
+      .theme-toggle:hover {
+        transform: rotate(20deg);
+        color: var(--accent-blue);
+      }
+      body.dark-mode .theme-toggle:hover {
+        color: var(--accent-light-blue);
+      }
+      .hamburger {
+        display: none;
+        width: 26px;
+        height: 20px;
+        cursor: pointer;
+        padding: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        position: relative;
+        z-index: 1001;
+      }
+      .hamburger span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--text-dark-primary);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+      .hamburger span:nth-child(1) {
+        top: 0;
+      }
+      .hamburger span:nth-child(2) {
+        top: 8.5px;
+      }
+      .hamburger span:nth-child(3) {
+        top: 17px;
+      }
+      body.dark-mode .hamburger span {
+        background-color: var(--text-light-primary);
+      }
+      .hamburger.active span {
+        background-color: var(--text-dark-primary);
+      }
+      body.dark-mode .hamburger.active span {
+        background-color: var(--text-light-primary);
+      }
+      .hamburger.active span:nth-child(1) {
+        top: 8.5px;
+        transform: rotate(45deg);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: scale(0);
+      }
+      .hamburger.active span:nth-child(3) {
+        top: 8.5px;
+        transform: rotate(-45deg);
+      }
+      @media (max-width: 768px) {
+        .nav-center {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 280px;
+          height: 100vh;
+          background-color: var(--bg-light);
+          flex-direction: column;
+          justify-content: flex-start;
+          padding-top: 80px;
+          gap: 0;
+          transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          border-left: 1px solid var(--border-light);
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+          z-index: 999;
+          display: flex;
+        }
+        body.dark-mode .nav-center {
+          background-color: var(--bg-dark);
+          border-left-color: var(--border-dark);
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+        }
+        .nav-center.active {
+          right: 0;
+        }
+        .nav-link {
+          padding: 1.2rem 2.5rem;
+          width: 100%;
+          display: block;
+          border-bottom: 1px solid var(--border-light);
+          font-size: 1.05rem;
+        }
+        body.dark-mode .nav-link {
+          border-bottom-color: var(--border-dark);
+        }
+        .hamburger {
+          display: flex;
+          z-index: 1001;
+        }
+        .hamburger.active {
+          position: fixed;
+          right: 2rem;
+          top: 1.5rem;
+          z-index: 9999;
+        }
+        .theme-toggle {
+          margin: 2rem auto;
+          background-color: var(--bg-light-secondary);
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        body.dark-mode .theme-toggle {
+          background-color: var(--bg-dark-secondary);
+        }
+      }
+      .nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+      }
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      section {
+        padding: 6rem 0;
+        scroll-margin-top: 80px;
+      }
+      section:nth-child(even) {
+        background-color: var(--bg-light-secondary);
+      }
+      body.dark-mode section:nth-child(even) {
+        background-color: var(--bg-dark-secondary);
+      }
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        text-align: center;
+        position: relative;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .section-title {
+        color: var(--text-light-primary);
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: var(--accent-blue);
+        margin: 1rem auto 0;
+        border-radius: 2px;
+      }
+      body.dark-mode .section-title::after {
+        background-color: var(--accent-light-blue);
+      }
+      .btn {
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        display: inline-block;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-primary {
+        background-color: var(--accent-blue);
+        color: white;
+      }
+      .btn-primary:hover {
+        background-color: var(--accent-blue-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .btn-primary:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .btn-secondary {
+        background-color: transparent;
+        color: var(--accent-blue);
+        border: 2px solid var(--accent-blue);
+      }
+      .btn-secondary:hover {
+        background-color: var(--accent-blue);
+        color: white;
+        border-color: var(--accent-blue);
+      }
+      body.dark-mode .btn-secondary {
+        color: var(--accent-light-blue);
+        border-color: var(--accent-light-blue);
+      }
+      body.dark-mode .btn-secondary:hover {
+        background-color: var(--accent-light-blue);
+        color: var(--bg-dark);
+        border-color: var(--accent-light-blue);
+      }
+      .card {
+        background-color: var(--card-light);
+        padding: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-light);
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .card {
+        background-color: var(--card-dark);
+        border-color: var(--border-dark);
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .card:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .card-icon {
+        font-size: 2.5rem;
+        color: var(--accent-blue);
+        margin-bottom: 1rem;
+      }
+      body.dark-mode .card-icon {
+        color: var(--accent-light-blue);
+      }
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .card-title {
+        color: var(--text-light-primary);
+      }
+      .card-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .card-description {
+        color: var(--text-light-secondary);
+      }
+      #hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 2rem 0;
+      }
+      .availability-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding: 0.5rem 1rem;
+        background-color: #ecfdf5;
+        border: 1px solid #d1fae5;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--success-green);
+        animation: softPulse 3s infinite ease-in-out;
+      }
+      body.dark-mode .availability-badge {
+        background-color: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.3);
+        color: #6ee7b7;
+      }
+      @keyframes softPulse {
+        0% {
+          opacity: 0.9;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.02);
+        }
+        100% {
+          opacity: 0.9;
+          transform: scale(1);
+        }
+      }
+      .availability-dot {
+        width: 10px;
+        height: 10px;
+        background-color: var(--success-green);
+        border-radius: 50%;
+        display: inline-block;
+        box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        animation: dotPulse 2s infinite;
+      }
+      @keyframes dotPulse {
+        0%,
+        100% {
+          opacity: 1;
+          box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+        }
+        50% {
+          opacity: 0.7;
+          box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+        }
+      }
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .hero-text h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .hero-text h1 {
+        color: var(--text-light-primary);
+      }
+      .hero-text .title {
+        font-size: 1.2rem;
+        color: var(--accent-blue);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      body.dark-mode .hero-text .title {
+        color: var(--accent-light-blue);
+      }
+      .tagline {
+        font-size: 1rem;
+        color: var(--text-dark-secondary);
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+        text-align:center;
+      }
+      body.dark-mode .tagline {
+        color: var(--text-light-secondary);
+      }
+      .hero-description {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        line-height: 1.8;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .hero-description {
+        color: var(--text-light-secondary);
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+      .hero-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+      .stat-card {
+        background-color: var(--card-light);
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-light);
+        text-align: center;
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .stat-card {
+        background-color: var(--card-dark);
+        border-color: var(--border-dark);
+      }
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .stat-card:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .stat-number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-blue);
+        margin-bottom: 0.5rem;
+      }
+      body.dark-mode .stat-number {
+        color: var(--accent-light-blue);
+      }
+      .stat-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .stat-label {
+        color: var(--text-light-secondary);
+      }
+      .hero-image {
+        text-align: center;
+      }
+      .profile-image {
+        width: 280px;
+        height: 280px;
+        background: linear-gradient(135deg, var(--accent-blue), #06b6d4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        text-align: center;
+        padding: 1rem;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(37, 99, 235, 0.3);
+        margin: 0 auto;
+        border: 3px solid var(--bg-light);
+      }
+      body.dark-mode .profile-image {
+        border-color: var(--bg-dark);
+      }
+      @media (max-width: 768px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+        .hero-buttons {
+          flex-direction: column;
+        }
+        .profile-image {
+          width: 200px;
+          height: 200px;
+          font-size: 1.2rem;
+        }
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .skills-container {
+        display: grid;
+        gap: 3rem;
+      }
+      .skill-category {
+        margin-bottom: 2rem;
+      }
+      .skill-category-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: var(--accent-blue);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      body.dark-mode .skill-category-title {
+        color: var(--accent-light-blue);
+      }
+      .skill-item {
+        margin-bottom: 1.5rem;
+      }
+      .skill-name {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .skill-name {
+        color: var(--text-light-primary);
+      }
+      .skill-percentage {
+        background-color: var(--accent-blue);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        min-width: 50px;
+        text-align: center;
+      }
+      body.dark-mode .skill-percentage {
+        background-color: var(--accent-light-blue);
+        color: var(--bg-dark);
+      }
+      .skill-bar {
+        height: 8px;
+        background-color: var(--border-light);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      body.dark-mode .skill-bar {
+        background-color: var(--border-dark);
+      }
+      .skill-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-blue), #06b6d4);
+        border-radius: 4px;
+        width: 0%;
+        transition: width 1s ease-out;
+      }
+      body.dark-mode .skill-fill {
+        background: linear-gradient(90deg, var(--accent-light-blue), #22d3ee);
+      }
+      .skill-fill.animate {
+        width: var(--skill-width);
+      }
+      .education-item,
+      .training-item {
+        background-color: var(--card-light);
+        padding: 2rem;
+        border-radius: 8px;
+        border-left: 4px solid var(--accent-blue);
+        margin-bottom: 2rem;
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .education-item,
+      body.dark-mode .training-item {
+        background-color: var(--card-dark);
+        border-left-color: var(--accent-light-blue);
+      }
+      .education-item:hover,
+      .training-item:hover {
+        transform: translateX(10px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .education-item:hover,
+      body.dark-mode .training-item:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .degree {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .degree {
+        color: var(--text-light-primary);
+      }
+      .university {
+        font-size: 1rem;
+        color: var(--accent-blue);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      body.dark-mode .university {
+        color: var(--accent-light-blue);
+      }
+      .duration {
+        font-size: 0.9rem;
+        color: var(--text-dark-secondary);
+        margin-bottom: 1rem;
+      }
+      body.dark-mode .duration {
+        color: var(--text-light-secondary);
+      }
+      .gpa {
+        font-size: 0.95rem;
+        color: var(--accent-blue);
+        font-weight: 500;
+      }
+      body.dark-mode .gpa {
+        color: var(--accent-light-blue);
+      }
+      .training-content {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .training-content {
+        color: var(--text-light-secondary);
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .project-card {
+        background-color: var(--card-light);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: var(--transition);
+        border: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .project-card {
+        background-color: var(--card-dark);
+        border-color: var(--border-dark);
+      }
+      .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .project-card:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .project-header {
+        background: linear-gradient(135deg, var(--accent-blue), #06b6d4);
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+      }
+      body.dark-mode .project-header {
+        background: linear-gradient(135deg, var(--accent-light-blue), #22d3ee);
+      }
+      .project-content {
+        padding: 2rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .project-title {
+        color: var(--text-light-primary);
+      }
+      .coming-soon-badge {
+        display: inline-block;
+        background-color: #06b6d4;
+        color: white;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        width: fit-content;
+      }
+      .project-status {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        padding: 0.75rem 1rem;
+        background-color: var(--bg-light-secondary);
+        border-radius: 6px;
+        border-left: 3px solid var(--accent-blue);
+        font-weight: 500;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .project-status {
+        background-color: var(--bg-dark);
+        border-left-color: var(--accent-light-blue);
+        color: var(--text-light-secondary);
+      }
+      .project-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--text-dark-secondary);
+        flex-grow: 1;
+        margin-bottom: 1.5rem;
+      }
+      body.dark-mode .project-description {
+        color: var(--text-light-secondary);
+      }
+      .mv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 2rem;
+      }
+      .mv-card {
+        background-color: var(--card-light);
+        padding: 2.5rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-light);
+        text-align: center;
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .mv-card {
+        background-color: var(--card-dark);
+        border-color: var(--border-dark);
+      }
+      .mv-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .mv-card:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .mv-icon {
+        font-size: 3rem;
+        color: var(--accent-blue);
+        margin-bottom: 1rem;
+      }
+      body.dark-mode .mv-icon {
+        color: var(--accent-light-blue);
+      }
+      .mv-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .mv-title {
+        color: var(--text-light-primary);
+      }
+      .mv-text {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .mv-text {
+        color: var(--text-light-secondary);
+      }
+      @media (max-width: 768px) {
+        .mv-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      #resume {
+        background-color: var(--bg-light-secondary);
+      }
+      body.dark-mode #resume {
+        background-color: var(--bg-dark-secondary);
+      }
+      .resume-section {
+        text-align: center;
+      }
+      .resume-section h2 {
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .resume-section h2 {
+        color: var(--text-light-primary);
+      }
+      .resume-section p {
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .resume-section p {
+        color: var(--text-light-secondary);
+      }
+      .resume-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        margin-top: 2rem;
+      }
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 2rem;
+      }
+      .contact-form {
+        background-color: var(--card-light);
+        padding: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-light);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .contact-form {
+        background-color: var(--card-dark);
+        border-color: var(--border-dark);
+      }
+      .contact-form h3 {
+        color: var(--text-dark-primary);
+        margin-bottom: 1.5rem;
+      }
+      body.dark-mode .contact-form h3 {
+        color: var(--text-light-primary);
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .form-group label {
+        color: var(--text-light-primary);
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--border-light);
+        border-radius: 6px;
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        background-color: var(--bg-light);
+        color: var(--text-dark-primary);
+        transition: var(--transition);
+      }
+      body.dark-mode .form-group input,
+      body.dark-mode .form-group textarea {
+        border-color: var(--border-dark);
+        background-color: var(--bg-dark);
+        color: var(--text-light-primary);
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .contact-card {
+        background-color: var(--card-light);
+        padding: 2rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-light);
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      body.dark-mode .contact-card {
+        background-color: var(--card-dark);
+        border-color: var(--border-dark);
+      }
+      .contact-card:hover {
+        transform: translateX(8px);
+        box-shadow: var(--shadow);
+      }
+      body.dark-mode .contact-card:hover {
+        box-shadow: var(--shadow-dark);
+      }
+      .contact-icon {
+        font-size: 1.8rem;
+        color: var(--accent-blue);
+        min-width: 30px;
+      }
+      body.dark-mode .contact-icon {
+        color: var(--accent-light-blue);
+      }
+      .contact-details h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .contact-details h3 {
+        color: var(--text-light-primary);
+      }
+      .contact-details p {
+        font-size: 0.95rem;
+        color: var(--text-dark-secondary);
+      }
+      body.dark-mode .contact-details p {
+        color: var(--text-light-secondary);
+      }
+      .contact-details a {
+        color: var(--accent-blue);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-weight: 500;
+      }
+      body.dark-mode .contact-details a {
+        color: var(--accent-light-blue);
+      }
+      .contact-details a:hover {
+        color: var(--accent-blue-dark);
+      }
+      body.dark-mode .contact-details a:hover {
+        color: #1e40af;
+      }
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background-color: var(--border-light);
+        color: var(--accent-blue);
+        border-radius: 8px;
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 1.3rem;
+        border: 1px solid var(--border-light);
+      }
+      body.dark-mode .social-link {
+        background-color: var(--bg-dark);
+        color: var(--accent-light-blue);
+        border-color: var(--border-dark);
+      }
+      .social-link:hover {
+        background-color: var(--accent-blue);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+        border-color: var(--accent-blue);
+      }
+      body.dark-mode .social-link:hover {
+        background-color: var(--accent-light-blue);
+        color: var(--bg-dark);
+        border-color: var(--accent-light-blue);
+        box-shadow: var(--shadow-dark);
+      }
+      @media (max-width: 768px) {
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+      }
+      .thank-you-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        text-align: center;
+        padding: 2rem;
+      }
+      .thank-you-icon {
+        font-size: 4rem;
+        color: var(--success-green);
+        margin-bottom: 1.5rem;
+      }
+      .thank-you-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--text-dark-primary);
+      }
+      body.dark-mode .thank-you-title {
+        color: var(--text-light-primary);
+      }
+      .thank-you-message {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        color: var(--text-dark-secondary);
+        max-width: 500px;
+      }
+      body.dark-mode .thank-you-message {
+        color: var(--text-light-secondary);
+      }
+      footer {
+        background-color: var(--bg-light-secondary);
+        padding: 2rem 0;
+        text-align: center;
+        margin-top: 6rem;
+        border-top: 1px solid var(--border-light);
+      }
+      body.dark-mode footer {
+        background-color: var(--bg-dark-secondary);
+        border-top-color: var(--border-dark);
+      }
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .footer-text {
+        font-size: 0.95rem;
+        color: var(--text-dark-secondary);
+        margin-bottom: 1rem;
+      }
+      body.dark-mode .footer-text {
+        color: var(--text-light-secondary);
+      }
+      .footer-socials {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .footer-social-link {
+        color: var(--accent-blue);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-size: 1.3rem;
+      }
+      body.dark-mode .footer-social-link {
+        color: var(--accent-light-blue);
+      }
+      .footer-social-link:hover {
+        color: var(--accent-blue-dark);
+      }
+      body.dark-mode .footer-social-link:hover {
+        color: #1e40af;
+      }
+      .success-message {
+        background-color: #ecfdf5;
+        color: var(--success-green);
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        display: none;
+        border: 1px solid #d1fae5;
+        font-weight: 500;
+      }
+      body.dark-mode .success-message {
+        background-color: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.3);
+        color: #6ee7b7;
+      }
+      .error-message {
+        background-color: #fef2f2;
+        color: #dc2626;
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        display: none;
+        border: 1px solid #fecaca;
+        font-weight: 500;
+      }
+      body.dark-mode .error-message {
+        background-color: rgba(220, 38, 38, 0.1);
+        border-color: rgba(220, 38, 38, 0.3);
+        color: #fca5a5;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .active {
+        display: block !important;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .content-text {
+        text-align: left;
+        line-height: 1.8;
+      }
+      .content-text p {
+        margin-bottom: 1.5rem;
+      }
+      body.dark-mode .resume-section p,
+      body.dark-mode .content-text p {
+        color: var(--text-light-secondary);
+      }
+      @media print {
+        header,
+        footer,
+        .progress-bar {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-bar"></div>
+    <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
+    <header id="header">
+      <nav>
+        <div class="logo" style="display: flex; align-items: center">
+          <img
+            src="data-management.png"
+            style="width: 30px; height: auto; margin-right: 8px"
+            alt=""
+          />
+          Sara Fathy
+        </div>
+        <div class="nav-center" id="navCenter">
+          <span class="nav-link" onclick="scrollToSection('hero')">Home</span>
+          <span class="nav-link" onclick="scrollToSection('about')">About</span>
+          <span class="nav-link" onclick="scrollToSection('services')">Services</span>
+          <span class="nav-link" onclick="scrollToSection('education')">Education</span>
+          <span class="nav-link" onclick="scrollToSection('skills')">Skills</span>
+          <span class="nav-link" onclick="scrollToSection('projects')">Projects</span>
+          <span class="nav-link" onclick="scrollToSection('contact')">Contact</span>
+          <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            title="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-text">
+              <div class="availability-badge">
+                <span class="availability-dot"></span>Available for Internships
+              </div>
+              <h1>Sara Fathy El Gedawy</h1>
+              <p class="title">
+                Computer Science Student | Data Engineering & Analytics
+                Enthusiast
+              </p>
+              <p class="tagline">
+                "Transforming raw data into actionable insights , Telling
+                stories with data."
+              </p>
+              <p class="hero-description">
+                Passionate about transforming messy data into clean insights.
+                Skilled in ETL, database design, and analytics.
+              </p>
+              <div class="hero-buttons">
+                <button
+                  class="btn btn-primary"
+                  onclick="scrollToSection('projects')"
+                >
+                  View Projects
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  onclick="scrollToSection('contact')"
+                >
+                  Contact Me
+                </button>
+              </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-image" style="position: relative">
+                    <img src="profile.png"
+                         alt="Sara Fathy Profile"
+                         onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'block';
+                  "
+                         style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 10;" />
+                    <span class="alt-text"
+                          style="
+                    display: none;
+                    padding: 20px;
+                    line-height: 1.4;
+                    word-break: break-word;
+                    text-align: center;">Sara Fathy<br />Profile</span>
+                </div>
+                <p style="
+                     font-size: 1.05rem;
+                     line-height: 1.9;
+                     color: var(--text-dark-secondary);">
+
+                    I'm actively seeking internship opportunities in
+                    <strong>
+                        Data Engineering or Data Analytics
+                    </strong>
+
+                    -to apply my skills, learn from experienced professionals, and contribute to impactful projects.
+                </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">About Me</h2>
+          <div class="content-text" style="max-width: 900px; margin: 0 auto">
+            <p
+              style="
+                font-size: 1.05rem;
+                line-height: 1.9;
+                color: var(--text-dark-secondary);
+              "
+            >
+              I'm a second-year Computer Science student at the Faculty of
+              Computers and Information, Kafr Elsheikh University, with a
+              growing passion for data engineering and analytics. Alongside my
+              academic journey, I'm honing my skills through the Digital Egypt
+              Pioneers Initiative (DEPI)—a competitive national training program
+              that's shaping me into a future-ready data professional.
+            </p>
+            <p
+              style="
+                font-size: 1.05rem;
+                line-height: 1.9;
+                color: var(--text-dark-secondary);
+              "
+            >
+              My curiosity lies at the intersection of data and decision-making.
+              I'm fascinated by how clean pipelines, well-structured databases,
+              and thoughtful analysis can turn raw information into real impact.
+              To me, great data engineering isn't just about moving data—it's
+              about building the foundation for smarter decisions.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="services">
+        <div class="container">
+          <h2 class="section-title">Services & Expertise</h2>
+          <div class="grid">
+            <div class="card">
+              <div class="card-icon">
+                <i class="fas fa-wand-magic-sparkles"></i>
+              </div>
+              <h3 class="card-title">Data Cleaning & Preparation</h3>
+              <p class="card-description">
+                Transforming raw, messy data into clean, structured formats
+                ready for analysis and insights.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">
+                <i class="fas fa-magnifying-glass"></i>
+              </div>
+              <h3 class="card-title">Exploratory Data Analysis</h3>
+              <p class="card-description">
+                Uncovering patterns, trends, and insights through statistical
+                analysis and visualization.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-database"></i></div>
+              <h3 class="card-title">Database Design</h3>
+              <p class="card-description">
+                Designing efficient, normalized relational database schemas that
+                scale and perform.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+              <h3 class="card-title">ETL Pipeline Development</h3>
+              <p class="card-description">
+                Building ETL workflows for data integration, transformation, and
+                processing.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-chart-bar"></i></div>
+              <h3 class="card-title">Data Visualization</h3>
+              <p class="card-description">
+                Creating clear, impactful visualizations to communicate data
+                stories and insights.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="education">
+        <div class="container">
+          <h2 class="section-title">Education</h2>
+          <div style="max-width: 700px; margin: 0 auto">
+            <div class="education-item">
+              <h3 class="degree">Bachelor of Science in Computer Science</h3>
+              <p class="university">
+                Faculty of Computers and Information, Kafr Elsheikh University
+              </p>
+              <p class="duration">
+                <i class="fas fa-calendar"></i> August 2024 – July 2028
+                (Expected)
+              </p>
+              <p class="gpa">
+                <i class="fas fa-star"></i> Cumulative GPA: 3.34/4.0 (Very Good)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="training">
+        <div class="container">
+          <h2 class="section-title">Professional Training</h2>
+          <div style="max-width: 700px; margin: 0 auto">
+            <div class="training-item">
+              <h3 class="degree">
+                AI & Data Science Trainee (Data Engineering Focus)
+              </h3>
+              <p class="university">
+                Digital Egypt Pioneers Initiative (DEPI) – Ministry of
+                Communications & IT
+              </p>
+              <p class="duration">
+                <i class="fas fa-calendar"></i> November 2025 – July 2026
+                (Expected)
+              </p>
+              <div
+                class="training-content"
+                style="margin-top: 1rem; text-align: left">
+                <p>
+                  <strong><i class="fas fa-award"></i> Competitive Selection:</strong>
+                  Selected for a prestigious national program designed to
+                  develop Egypt's future tech leaders.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="skills">
+        <div class="container">
+          <h2 class="section-title">Skills & Competencies</h2>
+          <div class="skills-container">
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fas fa-code"></i> Programming Languages
+              </h3>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Python</span><span class="skill-percentage">85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 85%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>SQL</span><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fas fa-network-wired"></i> Data Engineering
+              </h3>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>ETL Fundamentals</span
+                  ><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Data Pipeline Basics</span
+                  ><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Database Design</span
+                  ><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Normalization</span
+                  ><span class="skill-percentage">85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 85%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fas fa-chart-line"></i> Data Analysis
+              </h3>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Data Cleaning</span
+                  ><span class="skill-percentage">85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 85%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Exploratory Data Analysis (EDA)</span
+                  ><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fas fa-palette"></i> Data Visualization
+              </h3>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Matplotlib</span
+                  ><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Seaborn</span><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fas fa-tools"></i> Tools
+              </h3>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Git (Basic)</span
+                  ><span class="skill-percentage">65%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 65%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="projects">
+        <div class="container">
+          <h2 class="section-title">Projects</h2>
+          <p
+            class="content-text"
+            style="
+              text-align: center;
+              font-size: 1rem;
+              margin-bottom: 3rem;
+              max-width: 700px;
+              margin-left: auto;
+              margin-right: auto;
+              color: var(--text-dark-secondary);
+            "
+          >
+            I'm currently working through the DEPI program and building my
+            project portfolio. Check back soon for exciting projects in data
+            engineering, analysis, and visualization!
+          </p>
+          <div class="projects-grid">
+            <div class="project-card">
+              <div class="project-header">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="project-content">
+                <div class="coming-soon-badge">Coming Soon</div>
+                <h3 class="project-title">Data Analysis Project</h3>
+                <div class="project-status">
+                  <i class="fas fa-spinner"></i> In Progress
+                </div>
+                <p class="project-description">
+                  I'm currently learning comprehensive data analysis techniques
+                  through DEPI. This project will showcase exploratory data
+                  analysis, statistical insights, and data-driven discoveries.
+                </p>
+              </div>
+            </div>
+            <div class="project-card">
+              <div class="project-header"><i class="fas fa-database"></i></div>
+              <div class="project-content">
+                <div class="coming-soon-badge">Coming Soon</div>
+                <h3 class="project-title">Database Design Project</h3>
+                <div class="project-status">
+                  <i class="fas fa-hourglass-half"></i> Planned
+                </div>
+                <p class="project-description">
+                  A comprehensive database design project demonstrating
+                  normalization principles, schema optimization, and efficient
+                  relational database architecture.
+                </p>
+              </div>
+            </div>
+            <div class="project-card">
+              <div class="project-header">
+                <i class="fas fa-code-branch"></i>
+              </div>
+              <div class="project-content">
+                <div class="coming-soon-badge">Coming Soon</div>
+                <h3 class="project-title">ETL Pipeline Project</h3>
+                <div class="project-status">
+                  <i class="fas fa-spinner"></i> Learning in Progress
+                </div>
+                <p class="project-description">
+                  I'm studying ETL concepts and workflows. Soon I'll showcase a
+                  complete end-to-end ETL pipeline project demonstrating
+                  extract, transform, and load operations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="mission-vision">
+        <div class="container">
+          <h2 class="section-title">Mission & Vision</h2>
+          <div class="mv-grid">
+            <div class="mv-card">
+              <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+              <h3 class="mv-title">My Mission</h3>
+              <p class="mv-text">
+                Building reliable data pipelines that turn raw information into
+                meaningful insights. I'm committed to creating systems that
+                enable better decision-making and drive real impact.
+              </p>
+            </div>
+            <div class="mv-card">
+              <div class="mv-icon"><i class="fas fa-lightbulb"></i></div>
+              <h3 class="mv-title">My Vision</h3>
+              <p class="mv-text">
+                To become a respected data professional who transforms
+                complexity into clarity. Using data as a bridge between
+                information and insight, solving real-world problems with
+                precision and purpose.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="resume">
+        <div class="container">
+          <div class="resume-section">
+            <h2 class="section-title">My Resume</h2>
+            <p
+              style="
+                font-size: 1rem;
+                color: var(--text-dark-secondary);
+                margin-bottom: 2rem;
+              "
+            >
+              Download my complete CV to learn more about my education,
+              training, skills, and professional journey.
+            </p>
+
+            <!-- زر التحميل المباشر -->
+            <a
+              href="Sara_Fathy_Data_Engineer_CV.pdf"
+              class="btn btn-primary resume-button"
+              download="Sara-Fathy-Resume.pdf"
+              target="_blank"
+            >
+              <i class="fas fa-download"></i> Download Resume
+            </a>
+
+            <!-- زر المعاينة في المتصفح -->
+            <a
+              href="Sara_Fathy_Data_Engineer_CV.pdf"
+              class="btn btn-secondary resume-button"
+              target="_blank"
+            >
+              <i class="fas fa-eye"></i> View Resume
+            </a>
+
+            <p
+              style="
+                font-size: 0.9rem;
+                color: var(--text-dark-secondary);
+                margin-top: 1rem;
+              "
+            >
+              Updated: March 2026
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="container">
+          <h2 class="section-title">Get In Touch</h2>
+          <p
+            style="
+              text-align: center;
+              margin-bottom: 3rem;
+              font-size: 1rem;
+              max-width: 700px;
+              margin-left: auto;
+              margin-right: auto;
+              color: var(--text-dark-secondary);">
+            Have a question or opportunity? I'd love to hear from you. Send me a
+            message and I'll respond as soon as possible.
+          </p>
+          <div class="contact-container">
+            <div class="contact-form">
+              <h3>Send Me a Message</h3>
+              <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Thank you! Your message has
+                been sent successfully.
+              </div>
+              <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i> Oops! There was an
+                error sending your message. Please try again.
+              </div>
+              <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                  <label for="name">Name</label
+                  ><input type="text" id="name" name="name" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label
+                  ><input type="email" id="email" name="email" required />
+                </div>
+                <div class="form-group">
+                  <label for="subject">Subject</label
+                  ><input type="text" id="subject" name="subject" required />
+                </div>
+                <div class="form-group">
+                  <label for="message">Message</label
+                  ><textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="width: 100%"
+                >
+                  <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+              </form>
+            </div>
+            <div class="contact-info">
+              <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-details">
+                  <h3>Email</h3>
+                  <p>
+                    <a href="mailto:sarafathyelgedawy@gmail.com">sarafathyelgedawy@gmail.com</a>
+                  </p>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div class="contact-details">
+                  <h3>Phone</h3>
+                  <p><a href="tel:+201026838817">+20 1026838817</a></p>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <i class="fas fa-location-dot"></i>
+                </div>
+                <div class="contact-details">
+                  <h3>Location</h3>
+                  <p>Egypt</p>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-link"></i></div>
+                <div class="contact-details">
+                  <h3>Connect With Me</h3>
+                  <div class="social-links">
+                    <a
+                      href="https://www.linkedin.com/in/sara-el-gedawy"
+                      target="_blank"
+                      class="social-link"
+                      title="LinkedIn"
+                      ><i class="fab fa-linkedin-in"></i></a
+                    ><a
+                      href="https://github.com/sarafathy-eng"
+                      target="_blank"
+                      class="social-link"
+                      title="GitHub"
+                      ><i class="fab fa-github"></i></a
+                    ><a
+                      href="mailto:sarafathyelgedawy@gmail.com"
+                      class="social-link"
+                      title="Email"
+                      ><i class="fas fa-envelope"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="thankyou" class="hidden">
+        <div class="container">
+          <div class="thank-you-container">
+            <div class="thank-you-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="thank-you-title">Thank You!</h2>
+            <p class="thank-you-message" id="thankYouMessage">
+              Thank you for reaching out! I've received your message and will
+              get back to you as soon as possible.
+            </p>
+            <button class="btn btn-primary" onclick="scrollToSection('hero')">
+              <i class="fas fa-home"></i> Back to Home
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <p class="footer-text">© Sara Fathy El Gedawy. All rights reserved.</p>
+        <p class="footer-text">
+          Telling stories with data. Computer Science Student • Data Engineering
+          & Analytics Enthusiast
+        </p>
+        <div class="footer-socials">
+          <a
+            href="https://www.linkedin.com/in/sara-el-gedawy"
+            target="_blank"
+            class="footer-social-link"
+            title="LinkedIn"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+          <a
+            href="https://github.com/sarafathy-eng"
+            target="_blank"
+            class="footer-social-link"
+            title="GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="mailto:sarafathyelgedawy@gmail.com"
+            class="footer-social-link"
+            title="Email"
+            ><i class="fas fa-envelope"></i
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        loadTheme();
+        initializeScrollObserver();
+        initializeLazyLoading();
+      });
+      function updateProgressBar() {
+        const progressBar = document.querySelector(".progress-bar");
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = scrollPercent + "%";
+      }
+      window.addEventListener("scroll", updateProgressBar, { passive: true });
+      window.addEventListener(
+        "scroll",
+        () => {
+          const header = document.getElementById("header");
+          if (window.scrollY > 10) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        },
+        { passive: true },
+      );
+      function toggleTheme() {
+        const body = document.body;
+        const isDark = body.classList.contains("dark-mode");
+        if (isDark) {
+          body.classList.remove("dark-mode");
+          localStorage.setItem("theme", "light");
+          document.querySelector(".theme-toggle i").classList.remove("fa-sun");
+          document.querySelector(".theme-toggle i").classList.add("fa-moon");
+        } else {
+          body.classList.add("dark-mode");
+          localStorage.setItem("theme", "dark");
+          document.querySelector(".theme-toggle i").classList.remove("fa-moon");
+          document.querySelector(".theme-toggle i").classList.add("fa-sun");
+        }
+      }
+      function loadTheme() {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark") {
+          document.body.classList.add("dark-mode");
+          document.querySelector(".theme-toggle i").classList.remove("fa-moon");
+          document.querySelector(".theme-toggle i").classList.add("fa-sun");
+        }
+      }
+      function toggleMobileMenu() {
+        const navCenter = document.getElementById("navCenter");
+        const hamburger = document.querySelector(".hamburger");
+        const overlay = document.getElementById("navOverlay");
+        navCenter.classList.toggle("active");
+        hamburger.classList.toggle("active");
+        if (overlay) overlay.classList.toggle("active");
+      }
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          const navCenter = document.getElementById("navCenter");
+          const hamburger = document.querySelector(".hamburger");
+          const overlay = document.getElementById("navOverlay");
+          if (navCenter.classList.contains("active")) {
+            navCenter.classList.remove("active");
+            hamburger.classList.remove("active");
+            if (overlay) overlay.classList.remove("active");
+          }
+        });
+      });
+      function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+          updateActiveNav(sectionId);
+        }
+      }
+      function updateActiveNav(activeId) {
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((link) => link.classList.remove("active"));
+        const navText =
+          activeId === "hero"
+            ? "Home"
+            : activeId === "mission-vision"
+              ? "Contact"
+              : activeId.charAt(0).toUpperCase() + activeId.slice(1);
+        const activeLink = Array.from(
+          document.querySelectorAll(".nav-link"),
+        ).find((link) => link.textContent.trim() === navText);
+        if (activeLink) {
+          activeLink.classList.add("active");
+        }
+      }
+      function initializeLazyLoading() {
+        const observerOptions = {
+          threshold: 0.2,
+          rootMargin: "0px 0px -100px 0px",
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const skillFills = entry.target.querySelectorAll(".skill-fill");
+              skillFills.forEach((skillFill) => {
+                if (!skillFill.classList.contains("animate")) {
+                  skillFill.classList.add("animate");
+                }
+                skillFill.style.width = "";
+              });
+              if (entry.target.tagName === "SECTION") {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+              }
+            } else {
+              if (entry.target.tagName === "SECTION") {
+                entry.target.style.opacity = "0";
+                entry.target.style.transform = "translateY(30px)";
+              }
+              const skillFills = entry.target.querySelectorAll(".skill-fill");
+              skillFills.forEach((skillFill) => {
+                skillFill.classList.remove("animate");
+                skillFill.style.width = "";
+              });
+            }
+          });
+        }, observerOptions);
+        document.querySelectorAll("section").forEach((section) => {
+          section.style.opacity = "0";
+          section.style.transform = "translateY(30px)";
+          section.style.transition =
+            "opacity 0.6s ease-out, transform 0.6s ease-out";
+          observer.observe(section);
+        });
+        const cardObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            } else {
+              entry.target.style.opacity = "0";
+              entry.target.style.transform = "translateY(30px)";
+            }
+          });
+        }, observerOptions);
+        const cardElements = document.querySelectorAll(
+          ".card, .project-card, .education-item, .training-item, .mv-card, .contact-card, .contact-form, .stat-card",
+        );
+        cardElements.forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(30px)";
+          card.style.transition =
+            "opacity 0.6s ease-out, transform 0.6s ease-out";
+          cardObserver.observe(card);
+        });
+      }
+      function initializeScrollObserver() {
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const observerOptions = {
+          threshold: 0.3,
+          rootMargin: "-100px 0px -66% 0px",
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const sectionId = entry.target.id;
+              navLinks.forEach((link) => link.classList.remove("active"));
+              const navText =
+                sectionId === "hero"
+                  ? "Home"
+                  : sectionId === "mission-vision"
+                    ? "Contact"
+                    : sectionId.charAt(0).toUpperCase() + sectionId.slice(1);
+              const activeLink = Array.from(navLinks).find(
+                (link) => link.textContent.trim() === navText,
+              );
+              if (activeLink) {
+                activeLink.classList.add("active");
+              }
+            }
+          });
+        }, observerOptions);
+        sections.forEach((section) => observer.observe(section));
+      }
+      async function handleFormSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        try {
+          const response = await fetch("https://formspree.io/f/mjkgeelk", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, subject, message }),
+          });
+          if (response.ok) {
+            document.getElementById("successMessage").style.display = "block";
+            form.reset();
+            setTimeout(() => {
+              document.getElementById("contact").classList.add("hidden");
+              document.getElementById("thankyou").classList.remove("hidden");
+              document.getElementById("thankYouMessage").textContent =
+                `Thank you, ${name}! I've received your message and will get back to you as soon as possible.`;
+              scrollToSection("thankyou");
+            }, 2000);
+          } else {
+            document.getElementById("errorMessage").style.display = "block";
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          document.getElementById("errorMessage").style.display = "block";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML =
+            '<i class="fas fa-paper-plane"></i> Send Message';
+        }
+      }
+      function downloadResume() {
+        alert("Resume PDF will be available soon. Check back later!");
+      }
+    </script>
+  </body>
+</html>
