@@ -1284,6 +1284,26 @@
           display: none;
         }
       }
+
+      /* Skills - Bento Grid */
+      .skills-container{grid-template-columns:repeat(6,1fr);gap:1.5rem}
+      .skill-category{margin-bottom:0;background:var(--bg-light);border:1px solid var(--border-light);border-radius:16px;padding:1.75rem;transition:var(--transition)}
+      body.dark-mode .skill-category{background:var(--bg-dark);border-color:var(--border-dark)}
+      .skill-category:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+      body.dark-mode .skill-category:hover{box-shadow:var(--shadow-dark)}
+      .skills-container{align-items:stretch}
+      .skill-category:nth-child(1){grid-column:1 / 4;grid-row:1}
+      .skill-category:nth-child(2){grid-column:4 / 7;grid-row:1}
+      .skill-category:nth-child(3){grid-column:1 / 4;grid-row:2 / 4}
+      .skill-category:nth-child(4){grid-column:4 / 7;grid-row:2}
+      .skill-category:nth-child(5){grid-column:4 / 7;grid-row:3}
+      .skill-category .skill-item:last-child{margin-bottom:0}
+      @media (max-width:768px){.skills-container{grid-template-columns:1fr}.skill-category:nth-child(n){grid-column:auto;grid-row:auto}}
+      /* Projects extras */
+      .award{display:inline-block;background:#fef3c7;color:#78350f;border-radius:20px;padding:.3rem .9rem;font-size:.8rem;font-weight:600;margin-bottom:1rem;text-decoration:none;width:fit-content}
+      .award:hover{background:#fde68a}
+      .project-links{margin-top:auto}
+      .btn-sm{padding:.5rem 1.3rem;font-size:.9rem}
     </style>
   </head>
   <body>
@@ -1409,12 +1429,13 @@
                 color: var(--text-dark-secondary);
               "
             >
-              I'm a second-year Computer Science student at the Faculty of
+              I'm a third-year Computer Science student at the Faculty of
               Computers and Information, Kafr Elsheikh University, with a
               growing passion for data engineering and analytics. Alongside my
-              academic journey, I'm honing my skills through the Digital Egypt
-              Pioneers Initiative (DEPI)—a competitive national training program
-              that's shaping me into a future-ready data professional.
+              academic journey, I completed the Digital Egypt Pioneers
+              Initiative (DEPI)—a competitive national training program that
+              shaped me into a future-ready data professional—and I'm now
+              expanding my skills through the GCI World 2026 September course.
             </p>
             <p
               style="
@@ -1450,10 +1471,12 @@
               <div class="card-icon">
                 <i class="fas fa-magnifying-glass"></i>
               </div>
-              <h3 class="card-title">Exploratory Data Analysis</h3>
+              <h3 class="card-title">Exploratory &amp; Statistical Analysis</h3>
               <p class="card-description">
                 Uncovering patterns, trends, and insights through statistical
-                analysis and visualization.
+                analysis and visualization, using descriptive statistics,
+                correlation analysis and hypothesis tests (T-Test, Z-Test,
+                Chi-Square).
               </p>
             </div>
             <div class="card">
@@ -1480,6 +1503,14 @@
                 stories and insights.
               </p>
             </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-brain"></i></div>
+              <h3 class="card-title">Predictive Modeling</h3>
+              <p class="card-description">
+                Logistic Regression models with scikit-learn and clear risk
+                classification.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -1497,7 +1528,7 @@
                 (Expected)
               </p>
               <p class="gpa">
-                <i class="fas fa-star"></i> Cumulative GPA: 3.34/4.0 (Very Good)
+                <i class="fas fa-star"></i> Cumulative GPA: 3.21 / 4.0
               </p>
             </div>
           </div>
@@ -1517,7 +1548,6 @@
               </p>
               <p class="duration">
                 <i class="fas fa-calendar"></i> November 2025 – July 2026
-                (Expected)
               </p>
               <div
                 class="training-content"
@@ -1529,6 +1559,13 @@
                 </p>
               </div>
             </div>
+            <div class="training-item" style="margin-top: 2rem">
+              <h3 class="degree">GCI World 2026 September – Data Science Track</h3>
+              <p class="duration">
+                <i class="fas fa-calendar"></i> September 2026 – December 2026
+                (Ongoing)
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -1538,7 +1575,7 @@
           <div class="skills-container">
             <div class="skill-category">
               <h3 class="skill-category-title">
-                <i class="fas fa-code"></i> Programming Languages
+                <i class="fas fa-code"></i> Programming Languages &amp; Libraries
               </h3>
               <div class="skill-item">
                 <div class="skill-name">
@@ -1556,15 +1593,9 @@
                   <div class="skill-fill" style="--skill-width: 80%"></div>
                 </div>
               </div>
-            </div>
-            <div class="skill-category">
-              <h3 class="skill-category-title">
-                <i class="fas fa-network-wired"></i> Data Engineering
-              </h3>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>ETL Fundamentals</span
-                  ><span class="skill-percentage">80%</span>
+                  <span>Pandas</span><span class="skill-percentage">80%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 80%"></div>
@@ -1572,8 +1603,7 @@
               </div>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Data Pipeline Basics</span
-                  ><span class="skill-percentage">75%</span>
+                  <span>NumPy</span><span class="skill-percentage">75%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 75%"></div>
@@ -1581,8 +1611,28 @@
               </div>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Database Design</span
-                  ><span class="skill-percentage">80%</span>
+                  <span>scikit-learn</span><span class="skill-percentage">70%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 70%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Flask</span><span class="skill-percentage">65%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 65%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3 class="skill-category-title">
+                <i class="fas fa-network-wired"></i> Data Engineering
+              </h3>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>ETL Fundamentals</span><span class="skill-percentage">80%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 80%"></div>
@@ -1590,11 +1640,34 @@
               </div>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Normalization</span
-                  ><span class="skill-percentage">85%</span>
+                  <span>Data Pipeline Basics</span><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Database Design</span><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Normalization</span><span class="skill-percentage">85%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 85%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>ERD Development</span><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
                 </div>
               </div>
             </div>
@@ -1604,8 +1677,15 @@
               </h3>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Data Cleaning</span
-                  ><span class="skill-percentage">85%</span>
+                  <span>EDA</span><span class="skill-percentage">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Data Cleaning</span><span class="skill-percentage">85%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 85%"></div>
@@ -1613,11 +1693,34 @@
               </div>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Exploratory Data Analysis (EDA)</span
-                  ><span class="skill-percentage">80%</span>
+                  <span>Descriptive Statistics</span><span class="skill-percentage">80%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 80%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Correlation Analysis</span><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Hypothesis Testing</span><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Logistic Regression</span><span class="skill-percentage">70%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 70%"></div>
                 </div>
               </div>
             </div>
@@ -1627,8 +1730,7 @@
               </h3>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Matplotlib</span
-                  ><span class="skill-percentage">75%</span>
+                  <span>Matplotlib</span><span class="skill-percentage">75%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 75%"></div>
@@ -1645,12 +1747,27 @@
             </div>
             <div class="skill-category">
               <h3 class="skill-category-title">
-                <i class="fas fa-tools"></i> Tools
+                <i class="fas fa-tools"></i> Tools &amp; Environments
               </h3>
               <div class="skill-item">
                 <div class="skill-name">
-                  <span>Git (Basic)</span
-                  ><span class="skill-percentage">65%</span>
+                  <span>Excel</span><span class="skill-percentage">70%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 70%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Jupyter Notebook</span><span class="skill-percentage">75%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-fill" style="--skill-width: 75%"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">
+                  <span>Git</span><span class="skill-percentage">65%</span>
                 </div>
                 <div class="skill-bar">
                   <div class="skill-fill" style="--skill-width: 65%"></div>
@@ -1663,70 +1780,46 @@
       <section id="projects">
         <div class="container">
           <h2 class="section-title">Projects</h2>
-          <p
-            class="content-text"
-            style="
-              text-align: center;
-              font-size: 1rem;
-              margin-bottom: 3rem;
-              max-width: 700px;
-              margin-left: auto;
-              margin-right: auto;
-              color: var(--text-dark-secondary);
-            "
-          >
-            I'm currently working through the DEPI program and building my
-            project portfolio. Check back soon for exciting projects in data
-            engineering, analysis, and visualization!
+          <p class="content-text" style="text-align:center;font-size:1rem;margin-bottom:3rem;max-width:700px;margin-left:auto;margin-right:auto;color:var(--text-dark-secondary);">
+            From statistical analysis to data pipelines and web platforms.
+            Explore the code on GitHub.
           </p>
           <div class="projects-grid">
             <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-chart-line"></i>
-              </div>
+              <div class="project-header"><i class="fas fa-chart-line"></i></div>
               <div class="project-content">
-                <div class="coming-soon-badge">Coming Soon</div>
-                <h3 class="project-title">Data Analysis Project</h3>
-                <div class="project-status">
-                  <i class="fas fa-spinner"></i> In Progress
-                </div>
+                <h3 class="project-title">StatLab</h3>
+                <a class="award" href="https://lnkd.in/p/e3PRkc-T" target="_blank" rel="noopener"><i class="fas fa-trophy"></i> 2nd Place · Honored by the Dean</a>
                 <p class="project-description">
-                  I'm currently learning comprehensive data analysis techniques
-                  through DEPI. This project will showcase exploratory data
-                  analysis, statistical insights, and data-driven discoveries.
+                  A statistical analysis and disease-prediction platform built with my team. I developed the analysis backend: a Flask API, statistical tests, and a Logistic Regression model with 95.4% accuracy.
                 </p>
+                <div class="project-links">
+                  <a href="https://github.com/eshamsali/StatLab" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
               </div>
             </div>
             <div class="project-card">
-              <div class="project-header"><i class="fas fa-database"></i></div>
+              <div class="project-header"><i class="fas fa-code-branch"></i></div>
               <div class="project-content">
-                <div class="coming-soon-badge">Coming Soon</div>
-                <h3 class="project-title">Database Design Project</h3>
-                <div class="project-status">
-                  <i class="fas fa-hourglass-half"></i> Planned
-                </div>
+                <h3 class="project-title">CosmicTracker</h3>
                 <p class="project-description">
-                  A comprehensive database design project demonstrating
-                  normalization principles, schema optimization, and efficient
-                  relational database architecture.
+                  A NASA Near-Earth Object data pipeline on Azure, built with a team of 6 as my DEPI capstone. I wrote the Python ingestion scripts that pull data from the NASA API into Azure Data Lake Storage Gen2.
                 </p>
+                <div class="project-links">
+                  <a href="https://github.com/M-a-z-e-n/DEPI-DE" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
               </div>
             </div>
             <div class="project-card">
-              <div class="project-header">
-                <i class="fas fa-code-branch"></i>
-              </div>
+              <div class="project-header"><i class="fas fa-repeat"></i></div>
               <div class="project-content">
-                <div class="coming-soon-badge">Coming Soon</div>
-                <h3 class="project-title">ETL Pipeline Project</h3>
-                <div class="project-status">
-                  <i class="fas fa-spinner"></i> Learning in Progress
-                </div>
+                <h3 class="project-title">UniSwap</h3>
                 <p class="project-description">
-                  I'm studying ETL concepts and workflows. Soon I'll showcase a
-                  complete end-to-end ETL pipeline project demonstrating
-                  extract, transform, and load operations.
+                  An academic exchange platform where students exchange, donate and sell study resources, built with my team. I built the frontend and contributed to the planning, dashboard and data storage.
                 </p>
+                <div class="project-links">
+                  <a href="https://github.com/Luminary-Lab/UniSwap" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
               </div>
             </div>
           </div>
