@@ -29,5 +29,5 @@ Open `index.html` in your browser.
 
 ## 📬 Contact
 
-- LinkedIn: [YOUR-LINKEDIN](https://www.linkedin.com/in/sara-el-gedawy/)
-- Email: sara.etjah2@gmail.com
+- LinkedIn: Sara El Gedawy(https://www.linkedin.com/in/sara-el-gedawy/)
+- Email: sarafathyelgedawy@gmail.com
